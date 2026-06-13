@@ -1,0 +1,440 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================
+   CUSTOM CSS VARIABLES
+   =========================== */
+:root {
+  --neon-violet: #8b5cf6;
+  --neon-cyan: #06b6d4;
+  --neon-emerald: #10b981;
+  --color-black: #000000;
+  --color-neutral-950: #09090b;
+  --color-neutral-900: #1a1a1a;
+}
+
+/* ===========================
+   BASE STYLES
+   =========================== */
+* {
+  @apply transition-colors duration-200;
+}
+
+html,
+body,
+#root {
+  @apply h-full w-full;
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+}
+
+body {
+  @apply bg-black text-white;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===========================
+   SCROLLBAR STYLING
+   =========================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--neon-violet), var(--neon-cyan));
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, var(--neon-cyan), var(--neon-emerald));
+  background-clip: padding-box;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-color: linear-gradient(to bottom, var(--neon-violet), var(--neon-cyan)) transparent;
+  scrollbar-width: thin;
+}
+
+/* ===========================
+   NEON GLOW EFFECTS
+   =========================== */
+.glow-neon-violet {
+  @apply text-neon-violet drop-shadow-lg;
+  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.6)) drop-shadow(0 0 16px rgba(139, 92, 246, 0.3));
+  text-shadow: 0 0 10px rgba(139, 92, 246, 0.5), 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+.glow-neon-cyan {
+  @apply text-neon-cyan drop-shadow-lg;
+  filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.6)) drop-shadow(0 0 16px rgba(6, 182, 212, 0.3));
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.5), 0 0 20px rgba(6, 182, 212, 0.3);
+}
+
+.glow-neon-emerald {
+  @apply text-neon-emerald drop-shadow-lg;
+  filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.6)) drop-shadow(0 0 16px rgba(16, 185, 129, 0.3));
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.5), 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+/* ===========================
+   GLASSMORPHISM EFFECTS
+   =========================== */
+.glass {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(139, 92, 246, 0.1);
+}
+
+.glass-elevated {
+  background: rgba(26, 26, 26, 0.4);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(139, 92, 246, 0.15);
+}
+
+.glass-dark {
+  background: rgba(10, 10, 10, 0.5);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(139, 92, 246, 0.05);
+}
+
+/* ===========================
+   GRADIENT UTILITIES
+   =========================== */
+.gradient-neon {
+  background: linear-gradient(
+    135deg,
+    var(--neon-violet) 0%,
+    var(--neon-cyan) 50%,
+    var(--neon-emerald) 100%
+  );
+}
+
+.gradient-neon-dark {
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.1) 0%,
+    rgba(6, 182, 212, 0.1) 50%,
+    rgba(16, 185, 129, 0.1) 100%
+  );
+}
+
+.radial-gradient-dark {
+  background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+}
+
+.radial-gradient-cyan {
+  background: radial-gradient(ellipse at center, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+}
+
+/* ===========================
+   CUSTOM ANIMATIONS
+   =========================== */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.6;
+    filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.6));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 16px rgba(139, 92, 246, 1));
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-up {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-down {
+  from {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3), 0 0 40px rgba(139, 92, 246, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.6), 0 0 80px rgba(139, 92, 246, 0.3);
+  }
+}
+
+@keyframes border-glow {
+  0%,
+  100% {
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: inset 0 0 20px rgba(139, 92, 246, 0.1);
+  }
+  50% {
+    border-color: rgba(139, 92, 246, 0.8);
+    box-shadow: inset 0 0 40px rgba(139, 92, 246, 0.2), 0 0 20px rgba(139, 92, 246, 0.3);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* ===========================
+   ANIMATION UTILITY CLASSES
+   =========================== */
+.animate-pulse-glow {
+  animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-slide-in-up {
+  animation: slide-in-up 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-slide-in-down {
+  animation: slide-in-down 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-fade-out {
+  animation: fade-out 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-border-glow {
+  animation: border-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ===========================
+   COMPONENT STYLES
+   =========================== */
+
+/* Neon Button */
+.btn-neon {
+  @apply px-6 py-2 rounded-lg font-semibold text-white;
+  background: linear-gradient(135deg, var(--neon-violet), var(--neon-cyan));
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-neon:hover {
+  box-shadow: 0 0 40px rgba(139, 92, 246, 0.8), 0 0 80px rgba(6, 182, 212, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-neon:active {
+  transform: translateY(0);
+}
+
+/* Neon Input */
+.input-neon {
+  @apply w-full px-4 py-2 rounded-lg bg-neutral-900/50 text-white border border-neon-violet/20;
+  transition: all 0.3s ease;
+}
+
+.input-neon:focus {
+  @apply outline-none border-neon-violet ring-1 ring-neon-violet/50;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+.input-neon::placeholder {
+  @apply text-neutral-500;
+}
+
+/* Card with Neon Border */
+.card-neon {
+  @apply rounded-lg p-6 bg-neutral-900/50 backdrop-blur-md border border-neon-violet/20;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.1);
+  transition: all 0.3s ease;
+}
+
+.card-neon:hover {
+  @apply border-neon-violet/50;
+  box-shadow: 0 0 40px rgba(139, 92, 246, 0.2);
+}
+
+/* ===========================
+   UTILITY CLASSES
+   =========================== */
+
+/* Flex Center */
+.flex-center {
+  @apply flex items-center justify-center;
+}
+
+/* Grid Center */
+.grid-center {
+  @apply grid place-items-center;
+}
+
+/* Container */
+.container-base {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Text Gradient */
+.text-gradient {
+  @apply bg-gradient-to-r from-neon-violet via-neon-cyan to-neon-emerald bg-clip-text text-transparent;
+}
+
+/* Backdrop Blur Variants */
+.backdrop-blur-xs {
+  backdrop-filter: blur(2px);
+}
+
+.backdrop-blur-2xl {
+  backdrop-filter: blur(40px);
+}
+
+/* ===========================
+   RESPONSIVE FIXES
+   =========================== */
+
+@media (max-width: 768px) {
+  .glass-elevated {
+    backdrop-filter: blur(15px);
+  }
+
+  .glow-neon-violet {
+    filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.5)) drop-shadow(0 0 12px rgba(139, 92, 246, 0.2));
+    text-shadow: 0 0 8px rgba(139, 92, 246, 0.4);
+  }
+
+  .glow-neon-cyan {
+    filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.5)) drop-shadow(0 0 12px rgba(6, 182, 212, 0.2));
+    text-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+  }
+
+  .glow-neon-emerald {
+    filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.5)) drop-shadow(0 0 12px rgba(16, 185, 129, 0.2));
+    text-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+  }
+}
+
+/* ===========================
+   ACCESSIBILITY
+   =========================== */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, var(--neon-violet), var(--neon-cyan));
+  }
+}
